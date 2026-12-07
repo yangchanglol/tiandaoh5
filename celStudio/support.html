@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CelStudio — User Guide &amp; Support</title>
+  <style>
+    :root {
+      --bg: #F2F2F7;
+      --surface-1: #FFFFFF;
+      --surface-2: #EFEFF5;
+      --surface-3: #E3E3EC;
+      --text-1: #111116;
+      --text-2: #63636B;
+      --text-3: #8E8E98;
+      --accent: #F03D4E;
+      --accent-soft: rgba(240, 61, 78, 0.11);
+      --blue: #2563EB;
+      --blue-soft: rgba(37, 99, 235, 0.10);
+      --violet: #6D4AFF;
+      --success: #24B43D;
+      --gold: #C88A00;
+      --gold-soft: rgba(200, 138, 0, 0.12);
+      --border: rgba(17, 17, 22, 0.08);
+      --shadow: 0 2px 12px rgba(15, 15, 30, 0.05);
+      --radius-card: 16px;
+      --radius-pill: 999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0A0A0E;
+        --surface-1: #15151C;
+        --surface-2: #1D1D26;
+        --surface-3: #272732;
+        --text-1: #F5F5F7;
+        --text-2: #96969D;
+        --text-3: #686870;
+        --accent: #FF4F5E;
+        --accent-soft: rgba(255, 79, 94, 0.16);
+        --blue: #3B82F6;
+        --blue-soft: rgba(59, 130, 246, 0.16);
+        --violet: #7B5CFF;
+        --success: #32D74B;
+        --gold: #F5C451;
+        --gold-soft: rgba(245, 196, 81, 0.14);
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-1);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .app-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #FF4F5E 0%, #7B5CFF 100%);
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-subtitle {
+      margin: 8px 0 0;
+      color: var(--text-2);
+      font-size: 15.5px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Table of Contents */
+    .toc {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-2);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-grid a {
+      display: block;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text-1);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-grid a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section.card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+
+    section.card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 750;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    section.card h3 {
+      margin: 18px 0 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    section.card p {
+      margin: 0 0 10px;
+      color: var(--text-2);
+    }
+
+    section.card p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      color: var(--text-2);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--text-1);
+    }
+
+    .badge-pro {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      vertical-align: middle;
+    }
+
+    .callout {
+      margin: 14px 0;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .callout.info {
+      border-left-color: var(--blue);
+    }
+
+    .callout strong {
+      color: var(--text-1);
+    }
+
+    /* Feature Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .mini-card {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text-1);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    td {
+      color: var(--text-2);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* FAQ */
+    details.faq-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    details.faq-item:last-of-type {
+      margin-bottom: 0;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-1);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    /* Support Box */
+    .support-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      margin-top: 12px;
+    }
+
+    .support-box h3 {
+      margin: 0 0 4px;
+      color: var(--text-1);
+    }
+
+    .support-box p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF !important;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      text-decoration: none !important;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 16px;
+      color: var(--text-3);
+      font-size: 13px;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 14px 48px;
+      }
+
+      .hero {
+        padding: 22px 18px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      section.card {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="app-badge" aria-hidden="true">C</div>
+        <div>
+          <h1>CelStudio User Guide &amp; Support</h1>
+        </div>
+      </div>
+      <p class="hero-subtitle">
+        Everything you need to create, animate, score, and export 2D frame-by-frame animations on iPhone and iPad.
+      </p>
+      <div class="meta-pills">
+        <span class="pill accent">iOS 16 &amp; iPadOS 16+</span>
+        <span class="pill">Apple Pencil Ready</span>
+        <span class="pill">240 Brushes</span>
+        <span class="pill">Multi-Track Audio</span>
+        <span class="pill">iCloud Sync</span>
+      </div>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav class="toc" aria-label="Table of Contents">
+      <p class="toc-title">Quick Navigation</p>
+      <ul class="toc-grid">
+        <li><a href="#getting-started">1. Projects &amp; Setup</a></li>
+        <li><a href="#drawing-tools">2. Drawing Tools &amp; Brushes</a></li>
+        <li><a href="#insert-tools">3. Text &amp; Image Stickers</a></li>
+        <li><a href="#guides-onion-skin">4. Guides &amp; Onion Skin</a></li>
+        <li><a href="#layers-background">5. Layers &amp; Backgrounds</a></li>
+        <li><a href="#timeline">6. Timeline &amp; Frames</a></li>
+        <li><a href="#audio">7. Audio &amp; Voiceover</a></li>
+        <li><a href="#rotoscoping">8. Video Rotoscoping</a></li>
+        <li><a href="#export">9. Exporting &amp; Sharing</a></li>
+        <li><a href="#gestures-settings">10. Apple Pencil &amp; Settings</a></li>
+        <li><a href="#pro">11. CelStudio Pro</a></li>
+        <li><a href="#faq-support">12. FAQ &amp; Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. Getting Started -->
+    <section id="getting-started" class="card">
+      <h2>1. Getting Started &amp; Managing Projects</h2>
+      <p>
+        CelStudio organizes your work in the <strong>Projects</strong> library, complete with built-in sample projects so you can explore the studio right away.
+      </p>
+
+      <h3>Creating a New Animation</h3>
+      <ol>
+        <li>Tap the <strong>Create (+)</strong> button on the Home screen.</li>
+        <li><strong>Project Name</strong>: Give your animation a descriptive title.</li>
+        <li><strong>Canvas Size &amp; Aspect Ratio</strong>: Pick a preset — <strong>9:16</strong> (1080×1920, vertical shorts), <strong>16:9</strong> (1920×1080, widescreen), <strong>1:1</strong> (1080×1080, square), <strong>4:3</strong> (1440×1080, iPad) — or choose <strong>Custom</strong> to enter custom pixel dimensions with an optional aspect-ratio lock.</li>
+        <li><strong>Frame Rate (FPS)</strong>: Slide between <strong>1 FPS and 30 FPS</strong> (for example, <strong>12 FPS</strong> for classic hand-drawn animation or <strong>24 FPS</strong> for smooth cinema motion). A live bouncing preview shows the exact playback feel.</li>
+        <li><strong>Canvas Background</strong>: Start with pure white, pick a solid color or paper texture, or import a photo from your library or camera.</li>
+        <li>Tap <strong>Create &amp; Open Canvas</strong> to jump straight into drawing.</li>
+      </ol>
+
+      <h3>Managing Your Project Library</h3>
+      <ul>
+        <li><strong>Search</strong>: Use the search bar to quickly filter projects by name.</li>
+        <li><strong>Project Menu</strong>: Long-press any project card or tap <strong>⋯</strong> to <strong>Edit</strong>, <strong>Make Movie / Export</strong>, <strong>Duplicate</strong>, <strong>Rename</strong>, or <strong>Delete</strong>.</li>
+        <li><strong>iCloud Auto-Sync</strong>: Enable <strong>iCloud Auto-Sync</strong> in Settings to keep your projects backed up and synced across your iPhone and iPad.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Drawing Tools -->
+    <section id="drawing-tools" class="card">
+      <h2>2. Drawing Tools, Brushes &amp; Color</h2>
+      <p>
+        The studio workspace features a movable <strong>Floating Tool Dock</strong>. Drag its handle bar to snap it wherever it feels most comfortable on screen.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Brush Engine (240 Brushes)</h4>
+          <p>
+            Browse <strong>12 categories</strong> — Inking, Calligraphy, Pencil &amp; Charcoal, Crayon &amp; Pastel, Marker &amp; Watercolor, Oil &amp; Bristle, Airbrush &amp; Soft Glow, Halftone &amp; Hatching, Texture, Pixel &amp; Dashed, Nature, and Decorative Effects — plus a <strong>★ Favorites</strong> group. Fine-tune stroke stabilization, size, opacity, and Apple Pencil pressure sensitivity.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Eraser &amp; Fill Bucket</h4>
+          <p>
+            Use the <strong>Eraser</strong> with quick size controls to clean up linework, and tap enclosed areas with the <strong>Fill Bucket</strong> to color shapes cleanly in one tap.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Lasso Selection</h4>
+          <p>
+            Draw around any area to select it. Choose <strong>Pixel Selection</strong> or <strong>Stroke Selection</strong>, then drag to move, drag corners to scale, use the top handle to rotate, or tap floating buttons to <strong>Duplicate</strong>, <strong>Delete</strong>, or <strong>Done</strong>.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Floating Color Picker</h4>
+          <p>
+            Adjust colors on the <strong>HSB color wheel</strong> and saturation/brightness square, view hex codes, dial in opacity, tap quick swatches, or use the <strong>Eyedropper</strong> to sample any color directly from the canvas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Insert Text & Images -->
+    <section id="insert-tools" class="card">
+      <h2>3. Inserting Text &amp; Images</h2>
+      <p>
+        Tap the <strong>Insert (T)</strong> button on the dock to open the quick insert menu or expand <strong>All ›</strong> to access Text, Image, and Video Rotoscoping.
+      </p>
+
+      <h3>Text Tool</h3>
+      <ul>
+        <li>Choose from <strong>12 font styles</strong>: Comic, Poster, Condensed, Rounded, Sans, Light, Italic, Chalk, Serif, Typewriter, Pixel, and Script.</li>
+        <li>Customize <strong>font size</strong>, <strong>left / center / right alignment</strong>, <strong>text color</strong>, and <strong>outline stroke color</strong>.</li>
+        <li>Drag to position, pinch or use handles to scale and rotate, and <strong>double-tap</strong> the text box to edit wording with the keyboard.</li>
+      </ul>
+
+      <h3>Image &amp; Sticker Tool</h3>
+      <ul>
+        <li>Import images from your Photo Library and place them directly onto the active frame.</li>
+        <li><strong>Shape Masks &amp; Rounded Corners</strong>: Crop images into geometric shapes or adjust corner radius, and pan/zoom the image inside the mask.</li>
+        <li><strong>Smart Cutout</strong>: Automatically separate the foreground subject and remove the background (requires iOS 17 or later).</li>
+        <li>Adjust <strong>opacity</strong>, <strong>flip horizontally or vertically</strong>, scale, rotate, or swap the image before committing it to the layer.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Guides & Onion Skin -->
+    <section id="guides-onion-skin" class="card">
+      <h2>4. Drawing Guides &amp; Onion Skin</h2>
+
+      <h3>Drawing Assist Guides</h3>
+      <p>Open the <strong>Guides</strong> panel to switch between three precision aids:</p>
+      <ul>
+        <li><strong>Reference Grid</strong>: Choose <strong>Off</strong>, <strong>Fine</strong>, <strong>Medium</strong>, or <strong>Coarse</strong> spacing and adjust grid opacity.</li>
+        <li><strong>Mirror Symmetry</strong>: Draw symmetrically across <strong>Vertical</strong>, <strong>Horizontal</strong>, or <strong>Quadrant</strong> axes. Drag or rotate the symmetry axis anywhere on the canvas, and lock it to prevent accidental moves.</li>
+        <li><strong>Shape Guides (Ruler)</strong>: Snap your pen strokes cleanly along a <strong>Line</strong>, <strong>Circle / Ellipse</strong>, or <strong>Rectangle</strong> guide. Resize, rotate, or lock aspect ratio right on the canvas.</li>
+      </ul>
+
+      <h3>Onion Skin</h3>
+      <p>
+        Onion Skin displays translucent ghost overlays of neighboring frames so you can plan smooth motion and consistent proportions:
+      </p>
+      <ul>
+        <li><strong>Previous Frames</strong> appear in a <strong>red tint</strong> (0 to 5 frames before).</li>
+        <li><strong>Next Frames</strong> appear in a <strong>green tint</strong> (0 to 5 frames after).</li>
+        <li>Adjust overall <strong>Ghost Opacity</strong> (10%–85%) and enable <strong>Loop Ends</strong> so the last frame shows Frame 1 (and vice versa) when crafting seamless loops.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Layers & Backgrounds -->
+    <section id="layers-background" class="card">
+      <h2>5. Layers &amp; Canvas Backgrounds</h2>
+      <p>
+        Tap the <strong>Layers</strong> button in the bottom bar to open the floating Layer Panel — it floats right beside your canvas so you can see changes in real time.
+      </p>
+
+      <h3>Layer Controls</h3>
+      <ul>
+        <li><strong>Add, Reorder &amp; Organize</strong>: Tap <strong>+</strong> to add a layer, drag layers up or down to change stacking order, toggle the eye icon to hide/show, or rename, duplicate, merge down, and delete layers.</li>
+        <li><strong>Layer Properties</strong>: Adjust <strong>Opacity</strong>, enable <strong>Alpha Lock</strong> (restricts painting to existing pixels on that layer), and select from <strong>11 Blend Modes</strong>: Normal, Darken, Multiply, Color Burn, Lighten, Color Dodge, Overlay, Soft Light, Hard Light, Difference, and Exclusion.</li>
+        <li><strong>Layer Limits</strong>: Free users can use up to <strong>3 layers</strong> per project; <span class="badge-pro">Pro</span> unlocks unlimited layers.</li>
+      </ul>
+
+      <h3>Canvas Background</h3>
+      <p>
+        Tap the <strong>Background</strong> row at the bottom of the Layer Panel to customize the canvas paper:
+      </p>
+      <ul>
+        <li>Choose a <strong>Solid Color</strong>, a textured <strong>Paper Style</strong> (such as Smooth Bristol or Cold-Press Watercolor), or a cropped <strong>Photo</strong> from your Photos or Camera.</li>
+        <li>Apply the background to the <strong>current frame only</strong> or to <strong>all frames</strong>, and reset to your project's default background anytime.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Timeline & Frames -->
+    <section id="timeline" class="card">
+      <h2>6. Timeline &amp; Frame Editing</h2>
+      <p>
+        The bottom timeline displays thumbnails for every frame in your animation. You can collapse the timeline into a compact pill whenever you want maximum drawing space.
+      </p>
+      <ul>
+        <li><strong>Add &amp; Switch Frames</strong>: Tap <strong>+</strong> to append a new frame, or tap any frame thumbnail to jump to it.</li>
+        <li><strong>Reorder Frames</strong>: Long-press a frame thumbnail and drag it left or right to rearrange your sequence.</li>
+        <li><strong>Frame Edit Actions</strong>: Open the frame edit toolbar to <strong>Insert Before</strong>, <strong>Insert After</strong>, <strong>Duplicate</strong>, adjust <strong>Hold</strong>, or <strong>Delete</strong> the selected frame.</li>
+        <li><strong>Hold Frames (x1 – x24)</strong>: Extend how many beats a drawing stays on screen without duplicating artwork. Either tap <strong>Hold</strong> to step from <code>x1</code> to <code>x24</code> (or Reset), or drag the <strong>red vertical handle</strong> on the right edge of the selected frame.</li>
+        <li><strong>Playback Preview</strong>: Tap <strong>Play</strong> to watch your animation in real time (looping enabled). Tap anywhere on the screen during playback to pause immediately.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Multi-Track Audio & Voiceover -->
+    <section id="audio" class="card">
+      <h2>7. Multi-Track Audio &amp; Voiceover</h2>
+      <p>
+        Open the <strong>Audio Drawer</strong> to synchronize music, sound effects, and voiceovers on a continuous-time timeline aligned directly beneath your animation frames.
+      </p>
+
+      <h3>Adding &amp; Recording Audio</h3>
+      <ul>
+        <li><strong>Built-in Library</strong>: Browse curated <strong>Music</strong> tracks and <strong>Sound Effects (SFX)</strong>, preview them, and trim to the exact clip you need before inserting.</li>
+        <li><strong>Import Audio</strong>: Import your own audio files from <strong>Files / iCloud Drive</strong>.</li>
+        <li><strong>Voiceover Recorder</strong>: Record directly in the studio while watching your animation play in sync. Features a live frequency waveform, optional <strong>3-second countdown</strong>, pause/resume, retake, and in-place playback preview before saving.</li>
+      </ul>
+
+      <h3>Timeline &amp; Clip Editing</h3>
+      <ul>
+        <li><strong>Zoom &amp; Scrub</strong>: Pinch with two fingers to zoom the audio timeline in or out, and drag the white playhead across the ruler to scrub audio and animation frames together.</li>
+        <li><strong>Move, Trim &amp; Split</strong>: Drag clips freely in time or across tracks, drag clip edges to trim non-destructively, or tap <strong>Split</strong> to cut a clip at the playhead.</li>
+        <li><strong>Volume &amp; Fades</strong>: Select a clip and open <strong>Tune</strong> to adjust clip volume and set smooth <strong>Fade In</strong> and <strong>Fade Out</strong> curves. Mute individual tracks from the track header.</li>
+        <li><strong>Track Limits</strong>: Free users can use <strong>1 audio track</strong>; <span class="badge-pro">Pro</span> unlocks unlimited tracks and the full SFX pack.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Video Rotoscoping -->
+    <section id="rotoscoping" class="card">
+      <h2>8. Video Rotoscoping <span class="badge-pro">Pro</span></h2>
+      <p>
+        Turn real-world video clips into hand-drawn animation by importing reference frames directly beneath your drawing layers.
+      </p>
+      <ol>
+        <li>Open <strong>Insert → All › → Import Video for Rotoscoping</strong> and pick a video from your Photo Library.</li>
+        <li>Choose between two extraction modes:
+          <ul>
+            <li><strong>Auto Split</strong>: Set your In/Out range on the filmstrip, choose a target FPS, and preview extracted frames (up to <strong>100 frames</strong> per import). Tap any frame to fine-tune it by <strong>±1</strong> or <strong>±5 frames</strong>, reset, or remove it.</li>
+            <li><strong>Manual Pick</strong>: Play or scrub the video, step precisely with <strong>±1f / ±5f</strong> buttons, and capture only the keyframes you want.</li>
+          </ul>
+        </li>
+        <li>Optionally toggle <strong>Import Video Audio</strong> to bring the video's soundtrack onto your audio timeline.</li>
+        <li>Tap <strong>Import</strong> to place the frames on the dedicated <strong>Video Reference Layer</strong>.</li>
+      </ol>
+
+      <div class="callout info">
+        <strong>Clean Exports Guaranteed:</strong> The Video Reference Layer sits below your drawing layers with its own visibility toggle and opacity slider in the Layer Panel. Reference frames are for tracing only and are <strong>never rendered into your exported videos, GIFs, or PNG sequences</strong>.
+      </div>
+    </section>
+
+    <!-- 9. Exporting & Sharing -->
+    <section id="export" class="card">
+      <h2>9. Exporting &amp; Sharing</h2>
+      <p>
+        Tap <strong>Make Movie / Export</strong> from the studio or from a project's menu to render and share your finished animation.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Available Choices</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Format</strong></td>
+              <td>MP4 Video, Animated GIF, PNG Sequence</td>
+              <td>MP4 includes mixed multi-track audio.</td>
+            </tr>
+            <tr>
+              <td><strong>Aspect Ratio</strong></td>
+              <td>Original, 9:16, 16:9, 1:1, 3:4, 4:3</td>
+              <td>Cross-ratio exports automatically fit proportionally.</td>
+            </tr>
+            <tr>
+              <td><strong>Resolution</strong></td>
+              <td>480p, 720p (Free) · 1080p, 2K, 4K, 8K <span class="badge-pro">Pro</span></td>
+              <td>Animated GIF supports up to 1080p.</td>
+            </tr>
+            <tr>
+              <td><strong>Transparent Background</strong></td>
+              <td>On / Off</td>
+              <td>Available for PNG Sequence and Animated GIF.</td>
+            </tr>
+            <tr>
+              <td><strong>Remove Watermark</strong></td>
+              <td>On / Off <span class="badge-pro">Pro</span></td>
+              <td>Enabled automatically for Pro members.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        During rendering, you can monitor frame progress, elapsed time, and estimated time remaining, or cancel safely at any time. Once finished, preview your animation and save directly to <strong>Photos</strong>, <strong>Files</strong>, or share to other apps.
+      </p>
+    </section>
+
+    <!-- 10. Apple Pencil, Gestures & Settings -->
+    <section id="gestures-settings" class="card">
+      <h2>10. Apple Pencil, Gestures &amp; Settings</h2>
+      <p>Customize your input and workspace preferences in the <strong>Settings</strong> tab:</p>
+      <ul>
+        <li><strong>Canvas Navigation</strong>: Pinch with two fingers to zoom, drag with two fingers to pan, and twist with two fingers to rotate the canvas.</li>
+        <li><strong>Two-Finger Tap to Undo / Three-Finger Tap to Redo</strong>: Quickly step backward or forward without lifting your workflow (can be toggled in Settings).</li>
+        <li><strong>Apple Pencil Hover Preview</strong>: Preview your brush position before touching the screen on hover-supported iPads with Apple Pencil (2nd gen), Apple Pencil Pro, or Apple Pencil (USB-C).</li>
+        <li><strong>Apple Pencil Double-Tap</strong>: Double-tap the barrel of Apple Pencil (2nd gen) or Apple Pencil Pro to toggle between Brush and Eraser (respects iPadOS Settings).</li>
+        <li><strong>Appearance Mode</strong>: Switch between <strong>System</strong>, <strong>Light</strong>, and <strong>Dark</strong> interface themes. Your canvas paper stays crisp white for accurate color judgment.</li>
+        <li><strong>iCloud Auto-Sync</strong>: Turn sync on or off anytime. Turning off iCloud Sync moves projects back to local device storage.</li>
+      </ul>
+    </section>
+
+    <!-- 11. CelStudio Pro -->
+    <section id="pro" class="card">
+      <h2>11. CelStudio Pro &amp; Subscriptions</h2>
+      <p>
+        CelStudio is free to download and use, with optional upgrades to <strong>CelStudio Pro</strong> via a <strong>Monthly Subscription</strong> or a <strong>One-Time Lifetime Purchase</strong>.
+      </p>
+
+      <h3>What's Included in CelStudio Pro</h3>
+      <ul>
+        <li><strong>Unlimited Layers</strong> (Free plan includes up to 3 layers)</li>
+        <li><strong>Video Import &amp; Rotoscoping</strong> (Auto Split &amp; Manual Keyframe Pick)</li>
+        <li><strong>1080p, 2K, 4K &amp; 8K Exports</strong> plus transparent PNG sequences</li>
+        <li><strong>Watermark-Free Exports</strong></li>
+        <li><strong>Unlimited Multi-Track Audio</strong> &amp; Full Sound Effects Library</li>
+        <li><strong>All 240 Brushes</strong> unlocked across every category</li>
+        <li><strong>Ad-Free Experience</strong></li>
+      </ul>
+
+      <div class="callout">
+        <strong>Managing or Restoring Purchases:</strong> To restore an existing purchase on a new device, open <strong>Settings → CelStudio Pro</strong> and tap <strong>Restore Purchases</strong> in the top-right corner. Monthly subscriptions can be managed or cancelled anytime in iOS <strong>Settings → Apple Account → Subscriptions</strong>.
+      </div>
+    </section>
+
+    <!-- 12. FAQ & Contact -->
+    <section id="faq-support" class="card">
+      <h2>12. Frequently Asked Questions &amp; Support</h2>
+
+      <details class="faq-item">
+        <summary>Why didn't my imported video appear in the exported MP4?</summary>
+        <p>
+          By design, imported rotoscoping videos are placed on a separate <strong>Video Reference Layer</strong> used solely for tracing. Only your canvas background and drawing layers are rendered into the final export.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why does CelStudio ask for Photos, Camera, and Microphone permissions?</summary>
+        <p>
+          <strong>Photos</strong> is used to import images/videos and save exported MP4s, GIFs, and images to your Photo Library. <strong>Camera</strong> is used when you take a photo for your canvas background. <strong>Microphone</strong> is used only when recording voiceovers or sound effects in the Audio Drawer.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>My projects aren't syncing between my iPhone and iPad. What should I check?</summary>
+        <p>
+          Make sure both devices are signed into the same Apple Account, have <strong>iCloud Drive</strong> enabled in iOS Settings, and have <strong>iCloud Auto-Sync</strong> turned on inside CelStudio's Settings tab.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I restore my Pro subscription or Lifetime purchase?</summary>
+        <p>
+          Open the <strong>Settings</strong> tab, tap the <strong>CelStudio Pro</strong> card, and tap <strong>Restore Purchases</strong> in the top-right corner while signed in with the same Apple Account used for the original purchase.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why isn't Smart Cutout available when inserting an image?</summary>
+        <p>
+          Smart Cutout uses on-device Apple Vision subject segmentation, which requires <strong>iOS 17 / iPadOS 17 or later</strong>.
+        </p>
+      </details>
+
+      <div class="support-box">
+        <div>
+          <h3>Need More Help?</h3>
+          <p>
+            Have a question, bug report, or feature request? Email our support team and include your device model and iOS version so we can assist you faster.
+          </p>
+        </div>
+        <a class="btn-primary" href="mailto:tiandao85@126.com?subject=CelStudio%20Support">Email Support</a>
+      </div>
+      <p style="margin-top: 10px; font-size: 13.5px;">
+        Direct email: <a href="mailto:tiandao85@126.com">tiandao85@126.com</a>
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="term.html">Terms of Use</a>
+        <a href="mailto:tiandao85@126.com">tiandao85@126.com</a>
+      </div>
+      <div>&copy; 2026 CelStudio. All rights reserved.</div>
+    </footer>
+
+  </div>
+</body>
+
+</html>
